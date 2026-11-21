@@ -7,22 +7,22 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': {
-        target: 'http://localhost:5000',
+      "/api": {
+        target: "http://127.0.0.1:5000",
         changeOrigin: true,
       },
     },
   },
   build: {
-    outDir: '../dashboard/static/react',
+    outDir: "../dashboard/static/react",
     emptyOutDir: true,
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         manualChunks: {
-          'vendor': ['react', 'react-dom', 'recharts'],
+          vendor: ["react", "react-dom", "recharts"],
         },
       },
     },
   },
-})
+});
